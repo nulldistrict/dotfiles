@@ -166,3 +166,15 @@
 (map! :leader
       :desc "Magit status"
       "g g" #'magit-status)
+
+;; ------------------------------------------------------------
+;; Matrix
+;; ------------------------------------------------------------
+
+(use-package! ement
+    :commands (ement-connect
+		ement-list-rooms
+		ement-view-room)
+    :init
+    (setq ement-save-sessions t))
+
