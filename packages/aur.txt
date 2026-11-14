@@ -1,0 +1,8 @@
+ungoogled-chromium-bin
+vscodium-bin
+vesktop-bin
+ayugram-desktop-bin
+mepo
+mu
+poweralertd
+awcc-bin
