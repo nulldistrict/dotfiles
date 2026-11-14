@@ -1,6 +1,3 @@
-ansible/
-ansible/**
-bootstrap
 README.org
 LICENSE
 extras/

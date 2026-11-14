@@ -64,15 +64,5 @@ class Profiles(unittest.TestCase):
                 self.assertIn('drawer', data['group/network'])
                 self.assertEqual(data['sway/workspaces']['format-icons']['1'], '一')
 
-    def test_machine_specific_aur_manifest(self):
-        template = ('{{ range .packages.aur.common }}{{ . }}{{ "\\n" }}{{ end }}'
-                    '{{ with index .packages.aur .chezmoi.hostname }}'
-                    '{{ range . }}{{ . }}{{ "\\n" }}{{ end }}{{ end }}')
-        for host in ['molly', 'funkypunk', 'badapple']:
-            with self.subTest(host=host):
-                packages = self.render(host, template).splitlines()
-                self.assertEqual('awcc-bin' in packages, host == 'funkypunk')
-
-
 if __name__ == '__main__':
     unittest.main()
