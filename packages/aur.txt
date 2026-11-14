@@ -1,8 +1,26 @@
+# packages/aur.txt - AUR packages (installed with paru). Read the PKGBUILD before building.
+paru                   # the bootstrap builds it first
+
+# --- Browser / editor / communication ---
 ungoogled-chromium-bin
 vscodium-bin
 vesktop-bin
 ayugram-desktop-bin
+
+# --- Mail / notifications ---
 mepo
 mu
 poweralertd
-awcc-bin
+
+# --- Dell G15 ---
+awcc-bin               # lighting, thermal profiles, hotkeys
+
+# --- Gaming / emulation ---
+heroic-games-launcher-bin
+eden-bin
+amethyst-mod-manager
+
+# --- Other tools ---
+jdownloader2
+localsend-bin
+opencode-beta
