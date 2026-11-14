@@ -108,6 +108,16 @@ bindsym $mod+Ctrl+h exec ~/.local/bin/sway-help
 # Terminal
 bindsym $mod+Return exec $term
 
+# Open ungoogled-chromium
+bindsym $mod+backspace        exec chromium \
+                                --force-dark-mode \
+                                --enable-features=WebUIDarkMode
+# Open LibreWolf
+bindsym $mod+Shift+backspace exec librewolf
+
+# Filemanager
+bindsym $mod+e exec thunar
+
 # Launcher
 bindsym $mod+Space exec $menu
 
@@ -133,7 +143,6 @@ bindsym $mod+Shift+e exec swaynag \
     -t warning \
     -m 'EXIT SWAY SESSION' \
     -b 'YES' 'swaymsg exit'
-
 
 # ============================================================
 # Audio / media
@@ -590,6 +599,10 @@ exec --no-startup-id swayidle -w \
     after-resume 'swaymsg "output * power on"' \
     lock '~/.local/bin/sway-lock'
 
+
+# Prevent idle lock while fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
 
 # ============================================================
 # System
