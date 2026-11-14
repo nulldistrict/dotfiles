@@ -1,0 +1,69 @@
+{{- $c := .palette.dark -}}
+# ============================================================
+# Font
+# ============================================================
+
+font-family = IBM Plex Mono
+font-family = Symbols Nerd Font Mono 
+font-size = 11
+
+# ============================================================
+# Window
+# ============================================================
+
+window-padding-x = 10
+window-padding-y = 8
+window-decoration = false
+confirm-close-surface = false
+
+# ============================================================
+# Cursor
+# ============================================================
+
+cursor-style = block
+cursor-style-blink = false
+
+# ============================================================
+# Theme
+# ============================================================
+
+background = {{ trimPrefix "#" $c.bg }}
+foreground = {{ trimPrefix "#" $c.text }}
+
+selection-background = {{ trimPrefix "#" $c.border }}
+selection-foreground = {{ trimPrefix "#" $c.text }}
+
+cursor-color = {{ trimPrefix "#" $c.primary }}
+cursor-text = {{ trimPrefix "#" $c.bg }}
+
+# 16 ANSI colors (Streetlight)
+palette = 0={{ $c.terminal.black }}
+palette = 1={{ $c.terminal.red }}
+palette = 2={{ $c.terminal.green }}
+palette = 3={{ $c.terminal.yellow }}
+palette = 4={{ $c.terminal.blue }}
+palette = 5={{ $c.terminal.magenta }}
+palette = 6={{ $c.terminal.cyan }}
+palette = 7={{ $c.terminal.white }}
+palette = 8={{ $c.terminal.brightBlack }}
+palette = 9={{ $c.terminal.brightRed }}
+palette = 10={{ $c.terminal.brightGreen }}
+palette = 11={{ $c.terminal.brightYellow }}
+palette = 12={{ $c.terminal.brightBlue }}
+palette = 13={{ $c.terminal.brightMagenta }}
+palette = 14={{ $c.terminal.brightCyan }}
+palette = 15={{ $c.terminal.brightWhite }}
+
+# ============================================================
+# Shell
+# ============================================================
+
+shell-integration = zsh
+
+# ============================================================
+# Behavior
+# ============================================================
+
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+scrollback-limit = 10000

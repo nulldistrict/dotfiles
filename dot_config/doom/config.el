@@ -6,7 +6,7 @@
 
 (setq user-full-name "Eren Kaplan")
 
-(setq doom-theme 'zenpunk)
+(setq doom-theme 'streetlight)
 (setq display-line-numbers-type 'relative)
 (setq confirm-kill-emacs nil)
 

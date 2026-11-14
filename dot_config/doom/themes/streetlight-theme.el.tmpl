@@ -1,0 +1,194 @@
+{{- $c := .palette.dark -}}
+;;; streetlight-theme.el --- Streetlight theme -*- lexical-binding: t; no-byte-compile: t; -*-
+;; Colors come from .chezmoidata/palette.yaml (chezmoi renders this file).
+
+(require 'doom-themes)
+
+(def-doom-theme streetlight
+  "Streetlight dark theme: near-black background, amber accent."
+
+  ((bg        '("{{ $c.bg }}" "{{ $c.bg }}" "black"))
+   (bg-alt    '("{{ $c.surface }}" "{{ $c.surface }}" "black"))
+   (base0     '("{{ $c.bg }}" "{{ $c.bg }}" "black"))
+   (base1     '("{{ $c.surface }}" "{{ $c.surface }}" "black"))
+   (base2     '("{{ $c.border }}" "{{ $c.border }}" "brightblack"))
+   (base3     '("{{ $c.borderHover }}" "{{ $c.borderHover }}" "brightblack"))
+   (base4     '("{{ $c.textDim }}" "{{ $c.textDim }}" "brightblack"))
+   (base5     '("{{ $c.textMuted }}" "{{ $c.textMuted }}" "brightwhite"))
+   (base6     '("{{ $c.secondary }}" "{{ $c.secondary }}" "brightwhite"))
+   (base7     '("{{ $c.text }}" "{{ $c.text }}" "white"))
+   (base8     '("{{ $c.primaryLight }}" "{{ $c.primaryLight }}" "white"))
+   (fg        '("{{ $c.text }}" "{{ $c.text }}" "white"))
+   (fg-alt    '("{{ $c.textDim }}" "{{ $c.textDim }}" "brightblack"))
+   (accent    '("{{ $c.primary }}" "{{ $c.primary }}" "yellow"))
+   (accent-lt '("{{ $c.primaryLight }}" "{{ $c.primaryLight }}" "brightyellow"))
+   (red       '("{{ $c.hues.red }}" "{{ $c.hues.red }}" "red"))
+   (orange    '("{{ $c.hues.orange }}" "{{ $c.hues.orange }}" "brightred"))
+   (yellow    '("{{ $c.hues.yellow }}" "{{ $c.hues.yellow }}" "yellow"))
+   (green     '("{{ $c.hues.green }}" "{{ $c.hues.green }}" "green"))
+   (cyan      '("{{ $c.hues.cyan }}" "{{ $c.hues.cyan }}" "cyan"))
+   (blue      '("{{ $c.hues.blue }}" "{{ $c.hues.blue }}" "blue"))
+   (magenta   '("{{ $c.hues.magenta }}" "{{ $c.hues.magenta }}" "magenta"))
+
+   (grey       base4)
+   (teal       cyan)
+   (dark-blue  base3)
+   (violet     magenta)
+   (dark-cyan  cyan)
+
+   ;; Doom face categories
+   (highlight      accent)
+   (vertical-bar   base2)
+   (selection      base2)
+   (builtin        cyan)
+   (comments       base4)
+   (doc-comments   base5)
+   (constants      orange)
+   (functions      blue)
+   (keywords       accent)
+   (methods        blue)
+   (operators      base5)
+   (type           yellow)
+   (strings        green)
+   (variables      fg)
+   (numbers        orange)
+   (region         base2)
+   (error          red)
+   (warning        accent)
+   (success        green)
+   (vc-modified    accent)
+   (vc-added       green)
+   (vc-deleted     red))
+
+  (
+   ;; General
+   (cursor :background accent)
+   (fringe :background bg)
+   (hl-line :background bg-alt)
+
+   (line-number
+    :foreground base3
+    :background bg)
+
+   (line-number-current-line
+    :foreground accent
+    :background bg
+    :weight 'bold)
+
+   (region :background base2)
+
+   (vertical-border :foreground base2)
+
+   ;; Modeline
+   (mode-line
+    :background bg-alt
+    :foreground fg)
+
+   (mode-line-inactive
+    :background bg
+    :foreground base4)
+
+   (doom-modeline-bar :background accent)
+
+   ;; Minibuffer / completion
+   (minibuffer-prompt
+    :foreground accent
+    :weight 'bold)
+
+   (vertico-current
+    :background base2
+    :foreground fg)
+
+   (corfu-current
+    :background base2
+    :foreground fg)
+
+   ;; Search
+   (isearch
+    :background accent
+    :foreground bg
+    :weight 'bold)
+
+   (lazy-highlight
+    :background base2
+    :foreground accent)
+
+   ;; Org
+   (org-document-title
+    :foreground accent
+    :weight 'bold
+    :height 1.3)
+
+   (org-level-1
+    :foreground accent
+    :weight 'bold
+    :height 1.15)
+
+   (org-level-2
+    :foreground blue
+    :weight 'bold)
+
+   (org-level-3
+    :foreground green)
+
+   (org-level-4
+    :foreground fg)
+
+   (org-level-5
+    :foreground magenta)
+
+   (org-block
+    :background bg-alt)
+
+   (org-block-begin-line
+    :background bg-alt
+    :foreground base4)
+
+   (org-block-end-line
+    :background bg-alt
+    :foreground base4)
+
+   (org-code
+    :foreground orange)
+
+   (org-verbatim
+    :foreground green)
+
+   (org-date
+    :foreground cyan)
+
+   (org-link
+    :foreground blue
+    :underline t)
+
+   (org-todo
+    :foreground accent
+    :weight 'bold)
+
+   (org-done
+    :foreground base4
+    :weight 'bold)
+
+   ;; Magit
+   (magit-section-heading
+    :foreground accent
+    :weight 'bold)
+
+   (magit-branch-local
+    :foreground blue)
+
+   (magit-branch-remote
+    :foreground green)
+
+   (magit-diff-added
+    :foreground green)
+
+   (magit-diff-removed
+    :foreground red)
+
+   ;; Links
+   (link
+    :foreground blue
+    :underline t)))
+
+;;; streetlight-theme.el ends here
