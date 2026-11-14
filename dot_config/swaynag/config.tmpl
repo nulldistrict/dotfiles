@@ -1,0 +1,46 @@
+{{- $c := .palette.dark -}}
+# Streetlight (dark). Colors come from .chezmoidata/palette.yaml.
+[warning]
+background={{ trimPrefix "#" $c.surface }}
+border={{ trimPrefix "#" $c.borderHover }}
+border-bottom={{ trimPrefix "#" $c.primary }}
+
+button-background={{ trimPrefix "#" $c.border }}
+button-border-size=0
+button-gap=8
+button-margin-right=4
+button-padding=8
+button-text={{ trimPrefix "#" $c.text }}
+
+details-background={{ trimPrefix "#" $c.bg }}
+details-border-size=1
+
+message-padding=12
+
+text={{ trimPrefix "#" $c.text }}
+font=monospace 11
+
+edge=bottom
+
+
+[error]
+background={{ trimPrefix "#" $c.surface }}
+border={{ trimPrefix "#" $c.borderHover }}
+border-bottom={{ trimPrefix "#" $c.hues.red }}
+
+button-background={{ trimPrefix "#" $c.border }}
+button-border-size=0
+button-gap=8
+button-margin-right=4
+button-padding=8
+button-text={{ trimPrefix "#" $c.text }}
+
+details-background={{ trimPrefix "#" $c.bg }}
+details-border-size=1
+
+message-padding=12
+
+text={{ trimPrefix "#" $c.text }}
+font=IBM Plex Mono 11
+
+edge=bottom

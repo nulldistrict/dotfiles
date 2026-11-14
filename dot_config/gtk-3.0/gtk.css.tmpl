@@ -1,0 +1,233 @@
+{{- $c := .palette.dark -}}
+/* Streetlight (dark). Colors come from .chezmoidata/palette.yaml. */
+@define-color theme_bg_color {{ $c.bg }};
+@define-color theme_fg_color {{ $c.text }};
+
+@define-color theme_base_color {{ $c.bg }};
+@define-color theme_text_color {{ $c.text }};
+
+@define-color theme_selected_bg_color {{ $c.primary }};
+@define-color theme_selected_fg_color {{ $c.bg }};
+
+@define-color panel_bg {{ $c.surface }};
+@define-color borders {{ $c.border }};
+@define-color hover_bg {{ $c.border }};
+@define-color accent {{ $c.primary }};
+@define-color on_accent {{ $c.bg }};
+@define-color secondary {{ $c.secondary }};
+
+
+/* Global */
+
+* {
+    outline-color: @accent;
+    -gtk-secondary-caret-color: @accent;
+}
+
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+.view,
+.view text,
+textview text,
+treeview.view {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+label {
+    color: @theme_fg_color;
+}
+
+
+/* Headerbar */
+
+headerbar {
+    background-color: @panel_bg;
+    color: @theme_fg_color;
+    border: none;
+    border-bottom: 1px solid @borders;
+    box-shadow: none;
+    min-height: 38px;
+}
+
+headerbar button {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+headerbar button:hover {
+    background-color: @hover_bg;
+}
+
+headerbar button:checked {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+
+/* Toolbar */
+
+toolbar {
+    background-color: @panel_bg;
+    border: none;
+    border-bottom: 1px solid @borders;
+    padding: 4px;
+}
+
+toolbar button {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+toolbar button:hover {
+    background-color: @hover_bg;
+}
+
+
+/* Buttons */
+
+button {
+    background-color: @panel_bg;
+    color: @theme_fg_color;
+    border: 1px solid @borders;
+    border-radius: 2px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+button:hover {
+    background-color: @hover_bg;
+    border-color: @secondary;
+}
+
+button:active,
+button:checked {
+    background-color: @accent;
+    color: @on_accent;
+    border-color: @accent;
+}
+
+
+/* Selection */
+
+.view:selected,
+.view:selected:focus,
+.view text:selected,
+treeview.view:selected,
+.sidebar row:selected {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+
+*:selected {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    background-color: @panel_bg;
+    border-right: 1px solid @borders;
+}
+
+.sidebar row {
+    padding: 5px 8px;
+    border-radius: 2px;
+}
+
+.sidebar row:selected {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+.sidebar row:hover:not(:selected) {
+    background-color: @hover_bg;
+}
+
+
+/* Entry / Search */
+
+entry {
+    background-color: @theme_base_color;
+    color: @theme_fg_color;
+    border: 1px solid @borders;
+    border-radius: 2px;
+    box-shadow: none;
+    caret-color: @accent;
+}
+
+entry:focus {
+    border-color: @accent;
+}
+
+searchbar {
+    background-color: @panel_bg;
+    border-bottom: 1px solid @borders;
+}
+
+
+/* Menus */
+
+menu,
+.menu {
+    background-color: @panel_bg;
+    color: @theme_fg_color;
+    border: 1px solid @borders;
+}
+
+menuitem {
+    padding: 5px 10px;
+}
+
+menuitem:hover {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+
+/* Scrollbars */
+
+scrollbar {
+    background-color: @theme_bg_color;
+}
+
+scrollbar slider {
+    background-color: {{ $c.borderHover }};
+    border-radius: 0;
+    min-width: 5px;
+    min-height: 5px;
+}
+
+scrollbar slider:hover {
+    background-color: @accent;
+}
+
+
+/* Separators */
+
+separator {
+    background-color: @borders;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+
+/* Tooltips */
+
+tooltip {
+    background-color: @panel_bg;
+    color: @theme_fg_color;
+    border: 1px solid @secondary;
+    border-radius: 2px;
+    padding: 5px;
+}
+

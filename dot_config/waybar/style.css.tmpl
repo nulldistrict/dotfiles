@@ -1,16 +1,17 @@
-@define-color zp_void      #1c1c1c;
-@define-color zp_panel     #242424;
-@define-color zp_line      #444444;
+{{- $c := .palette.dark -}}
+/* Streetlight (dark). Colors come from .chezmoidata/palette.yaml. */
+@define-color sl_bg      {{ $c.bg }};
+@define-color sl_surface {{ $c.surface }};
+@define-color sl_line    {{ $c.border }};
 
-@define-color zp_accent    #cfa36e;
-@define-color zp_highlight #ffffff;
+@define-color sl_accent  {{ $c.primary }};
+@define-color sl_light   {{ $c.primaryLight }};
+@define-color sl_amber   {{ $c.hues.orange }};
+@define-color sl_red     {{ $c.hues.red }};
 
-@define-color zp_amber     #cfa36e;
-@define-color zp_red       #e00712;
-
-@define-color zp_text      #d8d8d8;
-@define-color zp_muted     #888888;
-@define-color zp_dim       #888888;
+@define-color sl_text    {{ $c.text }};
+@define-color sl_muted   {{ $c.textMuted }};
+@define-color sl_dim     {{ $c.textDim }};
 
 
 * {
@@ -24,8 +25,8 @@
 }
 
 window#waybar {
-    background-color: @zp_void;
-    color: @zp_dim;
+    background-color: @sl_bg;
+    color: @sl_dim;
 }
 
 window#waybar.hidden {
@@ -33,12 +34,12 @@ window#waybar.hidden {
 }
 
 tooltip {
-    background-color: @zp_panel;
-    border: 1px solid @zp_line;
+    background-color: @sl_surface;
+    border: 1px solid @sl_line;
 }
 
 tooltip label {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 .module {
@@ -54,7 +55,7 @@ tooltip label {
     min-width: 32px;
     padding: 4px 6px;
 
-    color: @zp_dim;
+    color: @sl_dim;
     background: transparent;
 
     box-shadow: none;
@@ -62,97 +63,97 @@ tooltip label {
 }
 
 #workspaces button:hover {
-    color: @zp_highlight;
+    color: @sl_light;
     background: transparent;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-    color: #ffffff;
+    color: @sl_light;
     background: transparent;
-    box-shadow: inset 0 -2px @zp_accent;
+    box-shadow: inset 0 -2px @sl_accent;
 }
 
 #workspaces button.urgent {
-    color: #e00712;
+    color: @sl_red;
 }
 
 #window {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #mode {
-    color: @zp_text;
+    color: @sl_text;
 
-    border: 2px solid @zp_accent;
+    border: 2px solid @sl_accent;
 
     padding: 0 8px;
 }
 
 #network {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #custom-vpn.connected {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #custom-vpn.disconnected {
-    color: @zp_dim;
+    color: @sl_dim;
 }
 
 #cpu,
 #memory,
 #disk {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #cpu.warning {
-    color: @zp_amber;
+    color: @sl_amber;
 }
 
 #cpu.critical {
-    color: #e00712;
+    color: @sl_red;
 }
 
 #custom-screenrecord {
-    color: @zp_dim;
+    color: @sl_dim;
 }
 
 #custom-screenrecord.recording {
-    color: #e00712;
+    color: @sl_red;
 }
 
 #custom-syncthing {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #custom-syncthing.disconnected {
-    color: @zp_dim;
+    color: @sl_dim;
 }
 
 #custom-weather {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #wireplumber {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #battery {
-    color: @zp_text;
+    color: @sl_text;
 }
 
 #battery.warning {
-    color: @zp_amber;
+    color: @sl_amber;
 }
 
 #battery.critical:not(.charging) {
-    color: #e00712;
+    color: @sl_red;
 }
 
 #backlight {
-    color: @zp_muted;
+    color: @sl_muted;
 }
 
 #tray {
@@ -164,7 +165,7 @@ tooltip label {
 }
 
 #clock {
-    color: @zp_text;
+    color: @sl_text;
     margin-right: 4px;
 }
 

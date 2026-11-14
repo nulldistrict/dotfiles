@@ -19,16 +19,17 @@ set $menu fuzzel
 # Theme
 # ============================================================
 
+{{- $c := .palette.dark }}
 set {
-    $black     #1c1c1c
-    $panel     #242424
-    $line      #444444
-    $accent    #cfa36e
-    $highlight #cfa36e
-    $amber     #cfa36e
-    $red       #e00712
-    $muted     #888888
-    $text      #d8d8d8
+    $black     {{ $c.bg }}
+    $panel     {{ $c.surface }}
+    $line      {{ $c.borderHover }}
+    $accent    {{ $c.primary }}
+    $highlight {{ $c.primaryLight }}
+    $amber     {{ $c.primary }}
+    $red       {{ $c.hues.red }}
+    $muted     {{ $c.textMuted }}
+    $text      {{ $c.text }}
 }
 
 #                         border    bgrnd     text       indic       child
@@ -81,7 +82,7 @@ input "type:touchpad" {
 # Outputs
 # ============================================================
 
-output * bg #1c1c1c solid_color
+output * bg {{ $c.bg }} solid_color
 
 {{ if eq .chezmoi.hostname "molly" }}
 output DP-1 {
@@ -636,4 +637,4 @@ exec --no-startup-id poweralertd
 {{ end }}
 
 # Select the audio output and move existing playback streams.
-bindsym $mod+Ctrl+a exec ~/.local/bin/audio-router
+bindsym $mod+Ctrl+o exec ~/.local/bin/audio-router

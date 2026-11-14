@@ -1,0 +1,25 @@
+{{- $c := .palette.dark -}}
+[main]
+font=IBM Plex Mono:size=12
+terminal=ghostty
+prompt="> "
+icon-theme=hicolor
+icons-enabled=yes
+lines=12
+width=40
+horizontal-pad=20
+vertical-pad=12
+inner-pad=8
+
+[colors]
+background={{ trimPrefix "#" $c.bg }}ff
+text={{ trimPrefix "#" $c.text }}ff
+match={{ trimPrefix "#" $c.primary }}ff
+selection={{ trimPrefix "#" $c.border }}ff
+selection-text={{ trimPrefix "#" $c.text }}ff
+selection-match={{ trimPrefix "#" $c.primary }}ff
+border={{ trimPrefix "#" $c.borderHover }}ff
+
+[border]
+width=2
+radius=0

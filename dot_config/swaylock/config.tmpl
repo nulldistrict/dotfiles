@@ -1,0 +1,33 @@
+{{- $c := .palette.dark -}}
+# Streetlight (dark). Colors come from .chezmoidata/palette.yaml.
+daemonize
+show-failed-attempts
+
+color={{ trimPrefix "#" $c.bg }}
+
+font=IBM Plex Mono
+font-size=24
+
+indicator-idle-visible
+indicator-radius=90
+indicator-thickness=8
+
+inside-color={{ trimPrefix "#" $c.surface }}ff
+ring-color={{ trimPrefix "#" $c.borderHover }}ff
+
+line-color=00000000
+separator-color=00000000
+
+key-hl-color={{ trimPrefix "#" $c.primary }}ff
+bs-hl-color={{ trimPrefix "#" $c.textDim }}ff
+
+text-color={{ trimPrefix "#" $c.text }}ff
+text-clear-color={{ trimPrefix "#" $c.text }}ff
+text-caps-lock-color={{ trimPrefix "#" $c.primary }}ff
+text-ver-color={{ trimPrefix "#" $c.text }}ff
+text-wrong-color={{ trimPrefix "#" $c.hues.red }}ff
+
+ring-clear-color={{ trimPrefix "#" $c.textDim }}ff
+ring-caps-lock-color={{ trimPrefix "#" $c.primary }}ff
+ring-ver-color={{ trimPrefix "#" $c.primary }}ff
+ring-wrong-color={{ trimPrefix "#" $c.hues.red }}ff

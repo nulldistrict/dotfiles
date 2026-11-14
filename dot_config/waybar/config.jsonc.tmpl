@@ -1,4 +1,5 @@
 {{ $laptop := eq (index .machines .chezmoi.hostname).type "laptop" -}}
+{{ $c := .palette.dark -}}
 {
   "layer": "top",
   "position": "top",
@@ -75,7 +76,7 @@
     "family": "ipv4",
 
     "format":
-      "BWD {bandwidthDownBytes} <span color='#7f7187'>{bandwidthUpBytes}</span>",
+      "BWD {bandwidthDownBytes} <span color='{{ $c.textDim }}'>{bandwidthUpBytes}</span>",
 
     "tooltip-format": "{ifname}"
   },
@@ -86,10 +87,10 @@
     "format": "{ifname}",
 
     "format-wifi":
-      "WiFi {essid} <span color='#7f7187'>{signalStrength}%</span>",
+      "WiFi {essid} <span color='{{ $c.textDim }}'>{signalStrength}%</span>",
 
     "format-ethernet":
-      "ETH {ipaddr}/<span color='#7f7187'>{cidr}</span>",
+      "ETH {ipaddr}/<span color='{{ $c.textDim }}'>{cidr}</span>",
 
     "format-disconnected": "OFF",
 
@@ -100,7 +101,7 @@
   },
 
   "custom/vpn": {
-    "format": "VPN <span color='#7f7187'>{}</span>",
+    "format": "VPN <span color='{{ $c.textDim }}'>{}</span>",
     "return-type": "json",
 
     "exec": "~/.local/bin/waybar-vpn current",
@@ -136,7 +137,7 @@
     "interval": 30,
 
     "format":
-      "CPU <span color='#7f7187'>{usage}%</span>",
+      "CPU <span color='{{ $c.textDim }}'>{usage}%</span>",
 
     "states": {
       "warning": 70,
@@ -148,7 +149,7 @@
     "interval": 60,
 
     "format":
-      "MEM {used:3.1f}GiB/<span color='#7f7187'>{total:3.1f}GiB</span>"
+      "MEM {used:3.1f}GiB/<span color='{{ $c.textDim }}'>{total:3.1f}GiB</span>"
   },
 
   "disk#root": {
@@ -156,7 +157,7 @@
     "path": "/",
 
     "format":
-      "SSD {used}/<span color='#7f7187'>{total}</span>"
+      "SSD {used}/<span color='{{ $c.textDim }}'>{total}</span>"
   },
 
 
@@ -262,7 +263,7 @@
 {{ if $laptop }}
   "backlight": {
     "format":
-      "BRT <span color='#7f7187'>{percent}%</span>",
+      "BRT <span color='{{ $c.textDim }}'>{percent}%</span>",
 
     "tooltip": false
   },
@@ -275,7 +276,7 @@
 
   "wireplumber": {
     "format":
-      "{icon} <span color='#7f7187'>{volume}%</span>",
+      "{icon} <span color='{{ $c.textDim }}'>{volume}%</span>",
 
     "format-muted": " X ",
 
@@ -307,25 +308,25 @@
     "tooltip-format": "{timeTo}\nPower: {power:.1f} W",
 
     "format":
-      "{icon} <span color='#7f7187'>{capacity}%</span>",
+      "{icon} <span color='{{ $c.textDim }}'>{capacity}%</span>",
 
     "format-discharging":
-      "{icon} <span color='#b89ad0'>{capacity}%</span>",
+      "{icon} <span color='{{ $c.secondary }}'>{capacity}%</span>",
 
     "format-discharging-warning":
-      "{icon} <span color='#c98b5b'>{capacity}%</span>",
+      "{icon} <span color='{{ $c.hues.orange }}'>{capacity}%</span>",
 
     "format-discharging-critical":
-      "{icon} <span color='#8f2d3c'>{capacity}%</span>",
+      "{icon} <span color='{{ $c.hues.red }}'>{capacity}%</span>",
 
     "format-charging":
-      "CHG <span color='#e6dfe8'>{capacity}%</span>",
+      "CHG <span color='{{ $c.text }}'>{capacity}%</span>",
 
     "format-full":
-      "{icon} <span color='#7f7187'>{capacity}%</span>",
+      "{icon} <span color='{{ $c.textDim }}'>{capacity}%</span>",
 
     "format-not-charging":
-      "NOP <span color='#7f7187'>{capacity}%</span>",
+      "NOP <span color='{{ $c.textDim }}'>{capacity}%</span>",
 
     "format-icons": [
       "---",
@@ -391,7 +392,7 @@
     "interval": 60,
 
     "format":
-      "<span color='#7f7187'> {:%d-%m-%Y}</span>",
+      "<span color='{{ $c.textDim }}'> {:%d-%m-%Y}</span>",
 
     "tooltip-format":
       "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>",
