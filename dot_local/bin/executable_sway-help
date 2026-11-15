@@ -23,4 +23,4 @@ awk '
 ' "$config" |
 fuzzel \
     --dmenu \
-    --prompt="Sway > "
+    --prompt="Sway > " --width=90 --lines=20

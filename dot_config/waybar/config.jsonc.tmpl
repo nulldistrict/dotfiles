@@ -1,228 +1,44 @@
-{{ $laptop := eq (index .machines .chezmoi.hostname).type "laptop" -}}
-{{ $c := .palette.dark -}}
+{{- $c := .palette.dark -}}
+{{- $laptop := eq (index .machines .chezmoi.hostname).type "laptop" -}}
+{{- /* $dim is the opening tag of a dim label: {{ $dim }}BAT</span> */ -}}
+{{- $dim := printf "<span color='%s'>" $c.textDim -}}
 {
   "layer": "top",
   "position": "top",
   "height": 28,
   "name": "{{ if $laptop }}laptop{{ else }}desktop{{ end }}",
 
+  // Left: where I am. Centre: what I am doing. Right: machine state.
   "modules-left": [
     "privacy",
-    "group/network",
-    "group/resources",
+    "sway/workspaces",
+    "sway/mode",
     "custom/screenrecord",
     "custom/syncthing"
   ],
 
   "modules-center": [
-    "group/taskbar"
+    "sway/window"
   ],
 
   "modules-right": [
-{{ if $laptop }}
+    "tray",
+    "group/network",
+    "group/resources",
+{{- if $laptop }}
     "backlight",
-{{ end }}
+{{- end }}
     "wireplumber",
-{{ if $laptop }}
+{{- if $laptop }}
     "battery",
-{{ end }}
-    "custom/weather",
+{{- end }}
     "group/clock"
   ],
 
 
   // ==========================================================
-  // Privacy
+  // Workspaces, mode, window title
   // ==========================================================
-
-  "privacy": {
-    "icon-spacing": 4,
-    "icon-size": 16,
-    "transition-duration": 250,
-
-    "modules": [
-      {
-        "type": "screenshare",
-        "tooltip": true
-      },
-      {
-        "type": "audio-in",
-        "tooltip": true
-      }
-    ]
-  },
-
-
-  // ==========================================================
-  // Network
-  // ==========================================================
-
-  "group/network": {
-    "orientation": "horizontal",
-
-    "modules": [
-      "network#stats",
-      "network#connection",
-      "custom/vpn"
-    ],
-
-    "drawer": {
-      "transition-left-to-right": true,
-      "transition-duration": 500
-    }
-  },
-
-  "network#stats": {
-    "family": "ipv4",
-
-    "format":
-      "BWD {bandwidthDownBytes} <span color='{{ $c.textDim }}'>{bandwidthUpBytes}</span>",
-
-    "tooltip-format": "{ifname}"
-  },
-
-  "network#connection": {
-    "family": "ipv4",
-
-    "format": "{ifname}",
-
-    "format-wifi":
-      "WiFi {essid} <span color='{{ $c.textDim }}'>{signalStrength}%</span>",
-
-    "format-ethernet":
-      "ETH {ipaddr}/<span color='{{ $c.textDim }}'>{cidr}</span>",
-
-    "format-disconnected": "OFF",
-
-    "tooltip-format": "{ifname} via {gwaddr}",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-    "tooltip-format-ethernet": "{ifname}",
-    "tooltip-format-disconnected": "Disconnected"
-  },
-
-  "custom/vpn": {
-    "format": "VPN <span color='{{ $c.textDim }}'>{}</span>",
-    "return-type": "json",
-
-    "exec": "~/.local/bin/waybar-vpn current",
-
-    "on-click": "~/.local/bin/waybar-vpn connect",
-    "on-click-middle": "~/.local/bin/waybar-vpn disconnect",
-    "on-click-right": "~/.local/bin/get-public-ip-info",
-
-    "interval": 30
-  },
-
-
-  // ==========================================================
-  // Resources
-  // ==========================================================
-
-  "group/resources": {
-    "orientation": "horizontal",
-
-    "modules": [
-      "cpu",
-      "memory",
-      "disk#root"
-    ],
-
-    "drawer": {
-      "transition-left-to-right": true,
-      "transition-duration": 500
-    }
-  },
-
-  "cpu": {
-    "interval": 30,
-
-    "format":
-      "CPU <span color='{{ $c.textDim }}'>{usage}%</span>",
-
-    "states": {
-      "warning": 70,
-      "critical": 90
-    }
-  },
-
-  "memory": {
-    "interval": 60,
-
-    "format":
-      "MEM {used:3.1f}GiB/<span color='{{ $c.textDim }}'>{total:3.1f}GiB</span>"
-  },
-
-  "disk#root": {
-    "interval": 360,
-    "path": "/",
-
-    "format":
-      "SSD {used}/<span color='{{ $c.textDim }}'>{total}</span>"
-  },
-
-
-  // ==========================================================
-  // Screen recording
-  // ==========================================================
-
-  "custom/screenrecord": {
-    "format": "{}",
-    "return-type": "json",
-
-    "exec": "~/.local/bin/waybar-screenrecord",
-    "on-click": "~/.local/bin/waybar-screenrecord toggle",
-
-    "interval": 3
-  },
-
-
-  // ==========================================================
-  // Syncthing
-  // ==========================================================
-
-  "custom/syncthing": {
-    "format": "{}",
-    "return-type": "json",
-
-    "exec": "~/.local/bin/waybar-syncthing",
-
-    "interval": 30
-  },
-
-
-  // ==========================================================
-  // Taskbar
-  // ==========================================================
-
-  "group/taskbar": {
-    "orientation": "horizontal",
-
-    "modules": [
-      "sway/window",
-      "sway/workspaces",
-      "sway/mode",
-      "tray"
-    ],
-
-    "drawer": {
-      "transition-left-to-right": true,
-      "transition-duration": 500
-    }
-  },
-
-  "sway/window": {
-    "all-outputs": false,
-    "format": "{}",
-    "icon": false,
-
-    "max-length": {{ if $laptop }}40{{ else }}160{{ end }},
-
-    "rewrite": {
-      "(.*) — LibreWolf": "WEB $1",
-      "(.*) - Chromium": "WEB $1",
-      "zsh (.*)": "ZSH $1"
-    }
-  },
 
   "sway/workspaces": {
     "all-outputs": true,
@@ -250,113 +66,262 @@
     "tooltip": false
   },
 
+  "sway/window": {
+    "all-outputs": false,
+    "format": "{}",
+    "icon": false,
+
+    "max-length": {{ if $laptop }}60{{ else }}160{{ end }},
+
+    "rewrite": {
+      "(.*) — LibreWolf": "WEB $1",
+      "(.*) - Chromium": "WEB $1",
+      "zsh (.*)": "ZSH $1"
+    }
+  },
+
+
+  // ==========================================================
+  // Privacy (screen share / microphone in use)
+  // ==========================================================
+
+  "privacy": {
+    "icon-spacing": 4,
+    "icon-size": 14,
+    "transition-duration": 250,
+
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true
+      }
+    ]
+  },
+
+
+  // ==========================================================
+  // Screen recording: event driven (signal 8), no polling.
+  // The script sends `pkill -RTMIN+8 waybar` when the state changes.
+  // ==========================================================
+
+  "custom/screenrecord": {
+    "format": "{}",
+    "return-type": "json",
+
+    "exec": "~/.local/bin/waybar-screenrecord",
+    "on-click": "~/.local/bin/waybar-screenrecord toggle",
+
+    "signal": 8,
+    "interval": "once"
+  },
+
+
+  // ==========================================================
+  // Syncthing: connected devices / known devices
+  // ==========================================================
+
+  "custom/syncthing": {
+    "format": "{{ $dim }}SYNC</span> {}",
+    "return-type": "json",
+
+    "exec": "~/.local/bin/waybar-syncthing",
+
+    "interval": 60
+  },
+
+
+  // ==========================================================
+  // Tray
+  // ==========================================================
+
   "tray": {
     "icon-size": 14,
-    "spacing": 4
+    "spacing": 6
   },
+
+
+  // ==========================================================
+  // Network: WiFi/ETH always visible, bandwidth on hover
+  // ==========================================================
+
+  "group/network": {
+    "orientation": "horizontal",
+
+    "modules": [
+      "network#connection",
+      "network#stats"
+    ],
+
+    "drawer": {
+      "transition-left-to-right": false,
+      "transition-duration": 500
+    }
+  },
+
+  "network#connection": {
+    "family": "ipv4",
+
+    "format": "{{ $dim }}NET</span> {ifname}",
+
+    "format-wifi":
+      "{{ $dim }}WIFI</span> {essid} {{ $dim }}{signalStrength:>3}%</span>",
+
+    "format-ethernet":
+      "{{ $dim }}ETH</span> {ipaddr}",
+
+    "format-disconnected":
+      "{{ $dim }}NET</span> <span color='{{ $c.hues.red }}'>OFF</span>",
+
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected"
+  },
+
+  "network#stats": {
+    "family": "ipv4",
+
+    "format":
+      "{{ $dim }}DN</span> {bandwidthDownBytes} {{ $dim }}UP</span> {bandwidthUpBytes}",
+
+    "tooltip-format": "{ifname}"
+  },
+
+
+  // ==========================================================
+  // Resources: memory always visible, CPU and disk on hover
+  // ==========================================================
+
+  "group/resources": {
+    "orientation": "horizontal",
+
+    "modules": [
+      "memory",
+      "cpu",
+      "disk#root"
+    ],
+
+    "drawer": {
+      "transition-left-to-right": false,
+      "transition-duration": 500
+    }
+  },
+
+  "memory": {
+    "interval": 30,
+
+    "format":
+      "{{ $dim }}MEM</span> {used:3.1f}{{ $dim }}/{total:3.1f}GiB</span>",
+
+    "states": {
+      "warning": 80,
+      "critical": 90
+    },
+
+    "tooltip-format": "Used: {used:.1f} GiB ({percentage}%)\nSwap: {swapUsed:.1f}/{swapTotal:.1f} GiB"
+  },
+
+  "cpu": {
+    "interval": 5,
+
+    "format":
+      "{{ $dim }}CPU</span> {usage:>3}%",
+
+    "states": {
+      "warning": 70,
+      "critical": 90
+    }
+  },
+
+  "disk#root": {
+    "interval": 360,
+    "path": "/",
+
+    "format":
+      "{{ $dim }}SSD</span> {used}{{ $dim }}/{total}</span>"
+  },
+
+{{- if $laptop }}
 
 
   // ==========================================================
   // Backlight
   // ==========================================================
 
-{{ if $laptop }}
   "backlight": {
     "format":
-      "BRT <span color='{{ $c.textDim }}'>{percent}%</span>",
+      "{{ $dim }}BRT</span> {percent:>3}%",
 
     "tooltip": false
   },
-{{ end }}
+{{- end }}
 
 
   // ==========================================================
-  // Audio
+  // Audio: scroll changes volume, click opens the mixer
   // ==========================================================
 
   "wireplumber": {
     "format":
-      "{icon} <span color='{{ $c.textDim }}'>{volume}%</span>",
+      "{{ $dim }}VOL</span> {volume:>3}%",
 
-    "format-muted": " X ",
+    "format-muted":
+      "{{ $dim }}VOL</span> MUTE",
 
-    "format-icons": [
-      "+--",
-      "++-",
-      "+++"
-    ],
+    "scroll-step": 5,
 
     "on-click": "pavucontrol"
   },
 
+{{- if $laptop }}
+
 
   // ==========================================================
-  // Battery
+  // Battery: one line, colour comes from CSS state classes
+  //   BAT 78% 3:12   discharging (time left)
+  //   CHG 78% 1:05   charging (time to full)
+  //   AC  80%        plugged in, not charging / full
   // ==========================================================
 
-{{ if $laptop }}
   "battery": {
-    "interval": 30,
+    "interval": 60,
 
     "states": {
-      "warning": 10,
-      "critical": 5
+      "warning": 20,
+      "critical": 10
     },
 
     "format-time": "{H}:{m}",
-    "tooltip": true,
-    "tooltip-format": "{timeTo}\nPower: {power:.1f} W",
 
     "format":
-      "{icon} <span color='{{ $c.textDim }}'>{capacity}%</span>",
+      "{{ $dim }}BAT</span> {capacity:>3}%",
 
     "format-discharging":
-      "{icon} <span color='{{ $c.secondary }}'>{capacity}%</span>",
-
-    "format-discharging-warning":
-      "{icon} <span color='{{ $c.hues.orange }}'>{capacity}%</span>",
-
-    "format-discharging-critical":
-      "{icon} <span color='{{ $c.hues.red }}'>{capacity}%</span>",
+      "{{ $dim }}BAT</span> {capacity:>3}% {{ $dim }}{time}</span>",
 
     "format-charging":
-      "CHG <span color='{{ $c.text }}'>{capacity}%</span>",
+      "{{ $dim }}CHG</span> {capacity:>3}% {{ $dim }}{time}</span>",
 
     "format-full":
-      "{icon} <span color='{{ $c.textDim }}'>{capacity}%</span>",
+      "{{ $dim }}AC</span> {capacity:>3}%",
+
+    "format-plugged":
+      "{{ $dim }}AC</span> {capacity:>3}%",
 
     "format-not-charging":
-      "NOP <span color='{{ $c.textDim }}'>{capacity}%</span>",
+      "{{ $dim }}AC</span> {capacity:>3}%",
 
-    "format-icons": [
-      "---",
-      "#--",
-      "##-",
-      "###",
-      "PWR"
-    ]
+    "tooltip-format": "{timeTo}\nPower: {power:.1f} W"
   },
-{{ end }}
+{{- end }}
 
 
   // ==========================================================
-  // Weather
-  // ==========================================================
-
-  "custom/weather": {
-    "exec": "~/.local/bin/waybar-weather",
-    "return-type": "json",
-
-    "interval": 1800,
-
-    "format": "{}",
-
-    "tooltip": true
-  },
-
-
-  // ==========================================================
-  // Clock
+  // Clock: time always visible, date on hover
   // ==========================================================
 
   "group/clock": {
@@ -379,7 +344,6 @@
     "format": "{:%H:%M}",
 
     "tooltip": true,
-
     "tooltip-format": "{tz_list}",
 
     "timezones": [
@@ -391,8 +355,7 @@
   "clock#date": {
     "interval": 60,
 
-    "format":
-      "<span color='{{ $c.textDim }}'> {:%d-%m-%Y}</span>",
+    "format": "{{ $dim }}{:%d-%m-%Y}</span>",
 
     "tooltip-format":
       "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>",

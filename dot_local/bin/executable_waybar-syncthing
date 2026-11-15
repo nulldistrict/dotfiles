@@ -1,41 +1,20 @@
 #!/bin/sh
-
-. "$(dirname "$0")/waybar-colors"
+# waybar custom/syncthing: "connected/known" devices.
+# One syncthing call and one jq call per poll; the label is in config.jsonc.
 
 json="$(syncthing cli show connections 2>/dev/null)" || {
-    printf \
-        '{"text":"SYNC OFF","tooltip":"Syncthing unavailable","class":"disconnected"}\n'
-
+    printf '%s\n' '{"text":"OFF","tooltip":"Syncthing unavailable","class":"off"}'
     exit 0
 }
 
-total="$(
-    printf '%s' "$json" |
-        jq '[.connections[]] | length'
-)"
-
-connected="$(
-    printf '%s' "$json" |
-        jq '[.connections[] | select(.connected == true)] | length'
-)"
-
-in_bytes="$(
-    printf '%s' "$json" |
-        jq '.total.inBytesTotal // 0'
-)"
-
-out_bytes="$(
-    printf '%s' "$json" |
-        jq '.total.outBytesTotal // 0'
-)"
-
-in_mb="$(eva -f 2 "$in_bytes / 1024 / 1024")"
-out_mb="$(eva -f 2 "$out_bytes / 1024 / 1024")"
-
-printf \
-    '{"text":"SYNC %s/<span color='\''%s'\''>%s</span>","tooltip":"Received: %s MB\\nSent: %s MB","class":"syncthing"}\n' \
-    "$connected" \
-    "$muted" \
-    "$total" \
-    "$in_mb" \
-    "$out_mb"
+printf '%s' "$json" | jq -c '
+    [.connections[]] as $devs
+    | ($devs | length) as $all
+    | ($devs | map(select(.connected)) | length) as $up
+    | def mib: ((. // 0) / 1048576 * 100 | round) / 100;
+    {
+        text: "\($up)/\($all)",
+        tooltip: "Received: \(.total.inBytesTotal | mib) MiB\nSent: \(.total.outBytesTotal | mib) MiB",
+        class: (if $up == $all then "ok" else "partial" end)
+    }' ||
+    printf '%s\n' '{"text":"ERR","tooltip":"Unexpected syncthing output","class":"off"}'

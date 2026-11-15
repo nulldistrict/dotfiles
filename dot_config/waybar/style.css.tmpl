@@ -1,184 +1,157 @@
 {{- $c := .palette.dark -}}
-/* Streetlight (dark). Colors come from .chezmoidata/palette.yaml. */
+/* Streetlight, generated from .chezmoidata/palette.yaml */
 @define-color sl_bg      {{ $c.bg }};
 @define-color sl_surface {{ $c.surface }};
 @define-color sl_line    {{ $c.border }};
-
 @define-color sl_accent  {{ $c.primary }};
 @define-color sl_light   {{ $c.primaryLight }};
-@define-color sl_amber   {{ $c.hues.orange }};
+@define-color sl_mode    {{ $c.secondary }};
 @define-color sl_red     {{ $c.hues.red }};
-
+@define-color sl_orange  {{ $c.hues.orange }};
+@define-color sl_green   {{ $c.hues.green }};
 @define-color sl_text    {{ $c.text }};
 @define-color sl_muted   {{ $c.textMuted }};
 @define-color sl_dim     {{ $c.textDim }};
 
-
 * {
-    border: none;
-    border-radius: 0;
-    font-family: "IBM Plex Mono", "Symbols Nerd Font Mono", monospace;
-    font-size: 11px;
-    font-weight: 400;
-
-    min-height: 26px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font-family: "IBM Plex Mono";
+  font-size: 12px;
+  font-weight: 400;
+  min-height: 0;
 }
 
 window#waybar {
-    background-color: @sl_bg;
-    color: @sl_dim;
-}
-
-window#waybar.hidden {
-    opacity: 0.2;
+  background-color: @sl_bg;
+  color: @sl_text;
 }
 
 tooltip {
-    background-color: @sl_surface;
-    border: 1px solid @sl_line;
+  background-color: @sl_surface;
+  border: 1px solid @sl_line;
 }
 
 tooltip label {
-    color: @sl_text;
+  color: @sl_text;
 }
 
 .module {
-    margin: 0 10px;
-    padding: 0;
+  margin: 0 8px;
+  padding: 0;
 }
 
+/* ---- workspaces: filled block = focused (same colour as window borders) ---- */
+
 #workspaces {
-    margin-left: 20px;
+  margin: 0 8px 0 0;
 }
 
 #workspaces button {
-    min-width: 32px;
-    padding: 4px 6px;
-
-    color: @sl_dim;
-    background: transparent;
-
-    box-shadow: none;
-    text-shadow: none;
+  padding: 0 10px;
+  min-width: 28px;
+  background: transparent;
+  color: @sl_dim;
 }
 
 #workspaces button:hover {
-    color: @sl_light;
-    background: transparent;
+  background: transparent;
+  color: @sl_text;
 }
 
-#workspaces button.focused,
-#workspaces button.active {
-    color: @sl_light;
-    background: transparent;
-    box-shadow: inset 0 -2px @sl_accent;
+#workspaces button.visible {
+  color: @sl_text;
+}
+
+#workspaces button.focused {
+  background-color: @sl_accent;
+  color: @sl_bg;
+}
+
+#workspaces button.focused:hover {
+  background-color: @sl_light;
+  color: @sl_bg;
 }
 
 #workspaces button.urgent {
-    color: @sl_red;
+  background-color: @sl_red;
+  color: @sl_bg;
 }
 
-#window {
-    color: @sl_text;
-}
+/* ---- sway mode (resize, ...): block in a colour no other element uses ---- */
 
 #mode {
-    color: @sl_text;
-
-    border: 2px solid @sl_accent;
-
-    padding: 0 8px;
+  margin: 0 8px 0 0;
+  padding: 0 10px;
+  background-color: @sl_mode;
+  color: @sl_bg;
 }
 
-#network {
-    color: @sl_text;
+/* ---- window title ---- */
+
+#window {
+  color: @sl_muted;
 }
 
-#custom-vpn.connected {
-    color: @sl_text;
+/* ---- privacy ---- */
+
+#privacy {
+  margin: 0 4px 0 8px;
 }
 
-#custom-vpn.disconnected {
-    color: @sl_dim;
+#privacy-item.screenshare {
+  color: @sl_orange;
 }
 
-#cpu,
-#memory,
-#disk {
-    color: @sl_text;
+#privacy-item.audio-in {
+  color: @sl_red;
 }
 
-#cpu.warning {
-    color: @sl_amber;
-}
-
-#cpu.critical {
-    color: @sl_red;
-}
+/* ---- screen recording: dim until it is running ---- */
 
 #custom-screenrecord {
-    color: @sl_dim;
+  color: @sl_dim;
 }
 
 #custom-screenrecord.recording {
-    color: @sl_red;
+  padding: 0 8px;
+  background-color: @sl_red;
+  color: @sl_bg;
 }
 
-#custom-syncthing {
-    color: @sl_text;
+/* ---- syncthing ---- */
+
+#custom-syncthing.off {
+  color: @sl_red;
 }
 
-#custom-syncthing.disconnected {
-    color: @sl_dim;
+/* ---- tray ---- */
+
+#tray > .needs-attention {
+  background-color: @sl_red;
 }
 
-#custom-weather {
-    color: @sl_text;
-}
+/* ---- state colours (values only; labels stay dim) ---- */
 
-#wireplumber {
-    color: @sl_text;
-}
-
-#battery {
-    color: @sl_text;
-}
-
+#cpu.warning,
+#memory.warning,
 #battery.warning {
-    color: @sl_amber;
+  color: @sl_orange;
 }
 
-#battery.critical:not(.charging) {
-    color: @sl_red;
+#cpu.critical,
+#memory.critical,
+#battery.critical {
+  color: @sl_red;
 }
 
-#backlight {
-    color: @sl_muted;
+/* later rule wins: charging overrides warning/critical */
+#battery.charging {
+  color: @sl_green;
 }
 
-#tray {
-    padding: 0 4px;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#clock {
-    color: @sl_text;
-    margin-right: 4px;
-}
-
-/* Compact spacing on laptops; the existing drawer layout is preserved. */
-window#waybar.laptop .module {
-    margin: 0 5px;
-}
-
-window#waybar.laptop #workspaces {
-    margin-left: 10px;
-}
-
-window#waybar.laptop #workspaces button {
-    min-width: 24px;
-    padding: 4px;
+#wireplumber.muted {
+  color: @sl_orange;
 }

@@ -1,62 +1,48 @@
 #!/bin/sh
-
-. "$(dirname "$0")/waybar-colors"
+# waybar custom/screenrecord (signal 8, no polling).
+#   waybar-screenrecord          print current state as JSON
+#   waybar-screenrecord toggle   start (region via slurp) or stop recording
+# After any state change waybar is told to re-run the script: man 7 signal,
+# `pkill -RTMIN+8 waybar`. The number must match "signal" in config.jsonc.
 
 record_dir="${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
 
-output_off="$(
-    printf \
-        '{"text":"REC","tooltip":"Screen recording: inactive","class":"inactive"}'
-)"
+refresh() {
+    pkill -RTMIN+8 -x waybar
+}
 
-output_rec="$(
-    printf \
-        '{"text":"REC","tooltip":"Screen recording: active","class":"recording"}'
-)"
-
-if pgrep -x wf-recorder >/dev/null 2>&1; then
-
-    if [ "${1:-}" = "toggle" ]; then
-        pkill -INT -x wf-recorder
-
-        notify-send \
-            -a screenrecorder \
-            -t 3000 \
-            "Screen recording" \
-            "Recording stopped."
-
-        printf '%s\n' "$output_off"
-        exit 0
+state() {
+    if pgrep -x wf-recorder >/dev/null 2>&1; then
+        printf '%s\n' '{"text":"REC","tooltip":"Recording: click to stop","class":"recording"}'
+    else
+        printf '%s\n' '{"text":"REC","tooltip":"Click to record a region","class":"inactive"}'
     fi
-
-    printf '%s\n' "$output_rec"
-    exit 0
-fi
+}
 
 if [ "${1:-}" = "toggle" ]; then
+    if pgrep -x wf-recorder >/dev/null 2>&1; then
+        # The subshell started below calls refresh when wf-recorder exits.
+        pkill -INT -x wf-recorder
+        notify-send -a screenrecorder -t 3000 "Screen recording" "Recording stopped."
+        exit 0
+    fi
 
     geometry="$(slurp)" || exit 0
 
     mkdir -p "$record_dir"
-
     filename="$record_dir/$(date '+screenrecording-%Y-%m-%d-%H%M%S.mp4')"
 
-    notify-send \
-        -a screenrecorder \
-        -t 3000 \
-        "Screen recording" \
-        "Recording started."
-
+    notify-send -a screenrecorder -t 3000 "Screen recording" "Recording started."
     sleep 1
 
-    wf-recorder \
-        -g "$geometry" \
-        -f "$filename" \
-        >/dev/null 2>&1 &
+    (
+        wf-recorder -g "$geometry" -f "$filename" >/dev/null 2>&1
+        refresh
+    ) &
 
-    printf '%s\n' "$output_rec"
-
+    sleep 0.5
+    refresh
     exit 0
 fi
 
-printf '%s\n' "$output_off"
+state
