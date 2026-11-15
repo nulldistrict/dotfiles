@@ -1,0 +1,88 @@
+{{- $c := .palette.dark -}}
+# Streetlight for Yazi. Colors come from .chezmoidata/palette.yaml.
+
+[mgr]
+cwd = { fg = "{{ $c.hues.cyan }}" }
+hovered = { bg = "{{ $c.border }}", bold = true }
+preview_hovered = { bg = "{{ $c.border }}" }
+find_keyword = { fg = "{{ $c.primary }}", bold = true }
+find_position = { fg = "{{ $c.primaryLight }}", bold = true }
+marker_copied = { fg = "{{ $c.hues.green }}", bg = "{{ $c.hues.green }}" }
+marker_cut = { fg = "{{ $c.hues.red }}", bg = "{{ $c.hues.red }}" }
+marker_marked = { fg = "{{ $c.hues.cyan }}", bg = "{{ $c.hues.cyan }}" }
+marker_selected = { fg = "{{ $c.primary }}", bg = "{{ $c.primary }}" }
+count_copied = { fg = "{{ $c.bg }}", bg = "{{ $c.hues.green }}" }
+count_cut = { fg = "{{ $c.bg }}", bg = "{{ $c.hues.red }}" }
+count_selected = { fg = "{{ $c.bg }}", bg = "{{ $c.primary }}" }
+border_style = { fg = "{{ $c.borderHover }}" }
+
+[tabs]
+active = { fg = "{{ $c.bg }}", bg = "{{ $c.primary }}", bold = true }
+inactive = { fg = "{{ $c.textMuted }}", bg = "{{ $c.surface }}" }
+
+[mode]
+normal_main = { fg = "{{ $c.bg }}", bg = "{{ $c.primary }}", bold = true }
+normal_alt = { fg = "{{ $c.primary }}", bg = "{{ $c.border }}" }
+select_main = { fg = "{{ $c.bg }}", bg = "{{ $c.hues.green }}", bold = true }
+select_alt = { fg = "{{ $c.hues.green }}", bg = "{{ $c.border }}" }
+unset_main = { fg = "{{ $c.bg }}", bg = "{{ $c.hues.magenta }}", bold = true }
+unset_alt = { fg = "{{ $c.hues.magenta }}", bg = "{{ $c.border }}" }
+
+[status]
+overall = { fg = "{{ $c.textMuted }}", bg = "{{ $c.surface }}" }
+progress_label = { fg = "{{ $c.text }}", bold = true }
+progress_normal = { fg = "{{ $c.hues.blue }}", bg = "{{ $c.border }}" }
+progress_error = { fg = "{{ $c.hues.red }}", bg = "{{ $c.border }}" }
+perm_type = { fg = "{{ $c.hues.blue }}" }
+perm_read = { fg = "{{ $c.hues.yellow }}" }
+perm_write = { fg = "{{ $c.hues.red }}" }
+perm_exec = { fg = "{{ $c.hues.green }}" }
+perm_sep = { fg = "{{ $c.borderHover }}" }
+
+[input]
+border = { fg = "{{ $c.borderHover }}" }
+title = { fg = "{{ $c.primary }}" }
+value = { fg = "{{ $c.text }}" }
+selected = { bg = "{{ $c.border }}" }
+
+[select]
+border = { fg = "{{ $c.borderHover }}" }
+active = { fg = "{{ $c.primary }}", bold = true }
+inactive = { fg = "{{ $c.textMuted }}" }
+
+[completion]
+border = { fg = "{{ $c.borderHover }}" }
+active = { bg = "{{ $c.border }}" }
+inactive = { fg = "{{ $c.textMuted }}" }
+
+[tasks]
+border = { fg = "{{ $c.borderHover }}" }
+title = { fg = "{{ $c.primary }}" }
+hovered = { bg = "{{ $c.border }}", bold = true }
+
+[which]
+mask = { bg = "{{ $c.surface }}" }
+cand = { fg = "{{ $c.hues.cyan }}" }
+rest = { fg = "{{ $c.borderHover }}" }
+desc = { fg = "{{ $c.textMuted }}" }
+separator_style = { fg = "{{ $c.textDim }}" }
+
+[help]
+on = { fg = "{{ $c.primary }}" }
+run = { fg = "{{ $c.hues.cyan }}" }
+desc = { fg = "{{ $c.textMuted }}" }
+hovered = { bg = "{{ $c.border }}", bold = true }
+footer = { fg = "{{ $c.bg }}", bg = "{{ $c.text }}" }
+
+[notify]
+title_info = { fg = "{{ $c.hues.blue }}" }
+title_warn = { fg = "{{ $c.hues.orange }}" }
+title_error = { fg = "{{ $c.hues.red }}" }
+
+[filetype]
+rules = [
+    { name = "*/", fg = "{{ $c.hues.blue }}" },
+    { name = "*", is = "orphan", fg = "{{ $c.hues.red }}" },
+    { name = "*", is = "link", fg = "{{ $c.hues.cyan }}" },
+    { name = "*", is = "exec", fg = "{{ $c.hues.green }}" },
+]

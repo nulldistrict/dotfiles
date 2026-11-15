@@ -1,0 +1,219 @@
+{{- $c := .palette.dark -}}
+-- Streetlight for Neovim. Colors come from .chezmoidata/palette.yaml
+-- (chezmoi renders this file), so edit the palette, not this file.
+
+vim.cmd("highlight clear")
+if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
+vim.o.termguicolors = true
+vim.o.background = "dark"
+vim.g.colors_name = "streetlight"
+
+local c = {
+  bg = "{{ $c.bg }}", surface = "{{ $c.surface }}", border = "{{ $c.border }}", border_hover = "{{ $c.borderHover }}",
+  text = "{{ $c.text }}", muted = "{{ $c.textMuted }}", dim = "{{ $c.textDim }}",
+  primary = "{{ $c.primary }}", primary_light = "{{ $c.primaryLight }}", secondary = "{{ $c.secondary }}",
+  red = "{{ $c.hues.red }}", orange = "{{ $c.hues.orange }}", yellow = "{{ $c.hues.yellow }}",
+  green = "{{ $c.hues.green }}", cyan = "{{ $c.hues.cyan }}", blue = "{{ $c.hues.blue }}", magenta = "{{ $c.hues.magenta }}",
+}
+
+local function hl(group, spec) vim.api.nvim_set_hl(0, group, spec) end
+local function link(group, target) vim.api.nvim_set_hl(0, group, { link = target }) end
+
+-- Editor
+hl("Normal", { fg = c.text, bg = c.bg })
+hl("NormalFloat", { fg = c.text, bg = c.surface })
+hl("FloatBorder", { fg = c.border_hover, bg = c.surface })
+hl("FloatTitle", { fg = c.primary, bg = c.surface, bold = true })
+hl("Cursor", { fg = c.bg, bg = c.primary })
+link("lCursor", "Cursor"); link("TermCursor", "Cursor")
+hl("CursorLine", { bg = c.surface })
+hl("CursorColumn", { bg = c.surface })
+hl("ColorColumn", { bg = c.surface })
+hl("LineNr", { fg = c.dim })
+hl("CursorLineNr", { fg = c.primary, bold = true })
+hl("SignColumn", { fg = c.dim, bg = c.bg })
+hl("FoldColumn", { fg = c.dim, bg = c.bg })
+hl("Folded", { fg = c.muted, bg = c.surface })
+hl("Visual", { bg = c.border })
+hl("VisualNOS", { bg = c.border })
+hl("Search", { fg = c.bg, bg = c.yellow })
+hl("CurSearch", { fg = c.bg, bg = c.primary, bold = true })
+hl("IncSearch", { fg = c.bg, bg = c.primary, bold = true })
+hl("Substitute", { fg = c.bg, bg = c.red })
+hl("MatchParen", { fg = c.primary_light, bg = c.border, bold = true })
+hl("NonText", { fg = c.border_hover })
+hl("Whitespace", { fg = c.border })
+hl("EndOfBuffer", { fg = c.bg })
+hl("SpecialKey", { fg = c.border_hover })
+hl("Conceal", { fg = c.dim })
+hl("Directory", { fg = c.blue })
+hl("Title", { fg = c.primary, bold = true })
+hl("WinSeparator", { fg = c.border_hover })
+link("VertSplit", "WinSeparator")
+hl("StatusLine", { fg = c.muted, bg = c.surface })
+hl("StatusLineNC", { fg = c.dim, bg = c.surface })
+hl("TabLine", { fg = c.dim, bg = c.surface })
+hl("TabLineFill", { bg = c.surface })
+hl("TabLineSel", { fg = c.primary, bg = c.bg, bold = true })
+hl("WinBar", { fg = c.muted, bg = c.bg })
+hl("WinBarNC", { fg = c.dim, bg = c.bg })
+hl("Pmenu", { fg = c.text, bg = c.surface })
+hl("PmenuSel", { fg = c.bg, bg = c.primary })
+hl("PmenuSbar", { bg = c.border })
+hl("PmenuThumb", { bg = c.border_hover })
+hl("WildMenu", { fg = c.bg, bg = c.primary })
+hl("MsgArea", { fg = c.text })
+hl("ModeMsg", { fg = c.primary, bold = true })
+hl("MoreMsg", { fg = c.green })
+hl("Question", { fg = c.primary })
+hl("ErrorMsg", { fg = c.red, bold = true })
+hl("WarningMsg", { fg = c.orange })
+
+-- Syntax
+hl("Comment", { fg = c.dim, italic = true })
+hl("Constant", { fg = c.orange })
+hl("String", { fg = c.green })
+hl("Character", { fg = c.green })
+hl("Number", { fg = c.orange })
+hl("Boolean", { fg = c.orange })
+hl("Float", { fg = c.orange })
+hl("Identifier", { fg = c.text })
+hl("Function", { fg = c.blue })
+hl("Statement", { fg = c.primary })
+hl("Conditional", { fg = c.primary })
+hl("Repeat", { fg = c.primary })
+hl("Label", { fg = c.primary })
+hl("Operator", { fg = c.muted })
+hl("Keyword", { fg = c.primary })
+hl("Exception", { fg = c.red })
+hl("PreProc", { fg = c.magenta })
+hl("Include", { fg = c.magenta })
+hl("Define", { fg = c.magenta })
+hl("Macro", { fg = c.magenta })
+hl("Type", { fg = c.yellow })
+hl("StorageClass", { fg = c.yellow })
+hl("Structure", { fg = c.yellow })
+hl("Typedef", { fg = c.yellow })
+hl("Special", { fg = c.cyan })
+hl("SpecialChar", { fg = c.cyan })
+hl("Delimiter", { fg = c.muted })
+hl("SpecialComment", { fg = c.muted, italic = true })
+hl("Debug", { fg = c.red })
+hl("Underlined", { fg = c.blue, underline = true })
+hl("Error", { fg = c.red })
+hl("Todo", { fg = c.bg, bg = c.primary, bold = true })
+
+-- Treesitter
+link("@variable", "Identifier")
+hl("@variable.builtin", { fg = c.cyan, italic = true })
+hl("@variable.parameter", { fg = c.text })
+hl("@variable.member", { fg = c.secondary })
+link("@property", "@variable.member")
+link("@field", "@variable.member")
+link("@constant", "Constant")
+hl("@constant.builtin", { fg = c.orange, italic = true })
+link("@module", "Include")
+link("@string", "String")
+hl("@string.escape", { fg = c.cyan })
+hl("@string.regexp", { fg = c.cyan })
+hl("@string.special.url", { fg = c.blue, underline = true })
+link("@number", "Number")
+link("@boolean", "Boolean")
+link("@function", "Function")
+hl("@function.builtin", { fg = c.cyan })
+hl("@function.macro", { fg = c.magenta })
+link("@function.call", "Function")
+link("@function.method", "Function")
+link("@constructor", "Type")
+link("@keyword", "Keyword")
+link("@keyword.function", "Keyword")
+link("@keyword.return", "Keyword")
+link("@keyword.import", "Include")
+link("@operator", "Operator")
+link("@type", "Type")
+hl("@type.builtin", { fg = c.yellow, italic = true })
+link("@attribute", "PreProc")
+link("@tag", "Keyword")
+hl("@tag.attribute", { fg = c.secondary })
+link("@tag.delimiter", "Delimiter")
+link("@punctuation", "Delimiter")
+link("@punctuation.bracket", "Delimiter")
+link("@punctuation.delimiter", "Delimiter")
+link("@comment", "Comment")
+hl("@comment.todo", { fg = c.bg, bg = c.primary, bold = true })
+hl("@comment.error", { fg = c.bg, bg = c.red, bold = true })
+hl("@comment.warning", { fg = c.bg, bg = c.orange, bold = true })
+hl("@markup.heading", { fg = c.primary, bold = true })
+hl("@markup.strong", { bold = true })
+hl("@markup.italic", { italic = true })
+hl("@markup.strikethrough", { strikethrough = true })
+hl("@markup.link", { fg = c.blue })
+hl("@markup.link.url", { fg = c.blue, underline = true })
+hl("@markup.raw", { fg = c.orange })
+hl("@markup.list", { fg = c.primary })
+
+-- Diagnostics, LSP
+hl("DiagnosticError", { fg = c.red })
+hl("DiagnosticWarn", { fg = c.orange })
+hl("DiagnosticInfo", { fg = c.blue })
+hl("DiagnosticHint", { fg = c.cyan })
+hl("DiagnosticOk", { fg = c.green })
+hl("DiagnosticUnderlineError", { undercurl = true, sp = c.red })
+hl("DiagnosticUnderlineWarn", { undercurl = true, sp = c.orange })
+hl("DiagnosticUnderlineInfo", { undercurl = true, sp = c.blue })
+hl("DiagnosticUnderlineHint", { undercurl = true, sp = c.cyan })
+hl("DiagnosticUnnecessary", { fg = c.dim })
+hl("LspReferenceText", { bg = c.border })
+hl("LspReferenceRead", { bg = c.border })
+hl("LspReferenceWrite", { bg = c.border, underline = true })
+hl("LspInlayHint", { fg = c.dim, bg = c.surface })
+
+-- Diff and git
+hl("DiffAdd", { bg = c.border, fg = c.green })
+hl("DiffChange", { bg = c.border, fg = c.orange })
+hl("DiffDelete", { bg = c.border, fg = c.red })
+hl("DiffText", { bg = c.border_hover, fg = c.text, bold = true })
+hl("Added", { fg = c.green })
+hl("Changed", { fg = c.orange })
+hl("Removed", { fg = c.red })
+
+-- Spelling
+hl("SpellBad", { undercurl = true, sp = c.red })
+hl("SpellCap", { undercurl = true, sp = c.orange })
+hl("SpellLocal", { undercurl = true, sp = c.cyan })
+hl("SpellRare", { undercurl = true, sp = c.magenta })
+
+-- nvim-cmp
+hl("CmpItemAbbr", { fg = c.text })
+hl("CmpItemAbbrMatch", { fg = c.primary, bold = true })
+hl("CmpItemAbbrMatchFuzzy", { fg = c.primary })
+hl("CmpItemAbbrDeprecated", { fg = c.dim, strikethrough = true })
+hl("CmpItemMenu", { fg = c.muted })
+hl("CmpItemKind", { fg = c.cyan })
+
+-- Telescope
+hl("TelescopeNormal", { fg = c.text, bg = c.surface })
+hl("TelescopeBorder", { fg = c.border_hover, bg = c.surface })
+hl("TelescopeTitle", { fg = c.primary, bold = true })
+hl("TelescopeSelection", { fg = c.text, bg = c.border })
+hl("TelescopeSelectionCaret", { fg = c.primary, bg = c.border })
+hl("TelescopeMatching", { fg = c.primary, bold = true })
+hl("TelescopePromptPrefix", { fg = c.primary })
+
+-- Terminal colors (nvim :terminal)
+vim.g.terminal_color_0 = "{{ $c.terminal.black }}"
+vim.g.terminal_color_1 = "{{ $c.terminal.red }}"
+vim.g.terminal_color_2 = "{{ $c.terminal.green }}"
+vim.g.terminal_color_3 = "{{ $c.terminal.yellow }}"
+vim.g.terminal_color_4 = "{{ $c.terminal.blue }}"
+vim.g.terminal_color_5 = "{{ $c.terminal.magenta }}"
+vim.g.terminal_color_6 = "{{ $c.terminal.cyan }}"
+vim.g.terminal_color_7 = "{{ $c.terminal.white }}"
+vim.g.terminal_color_8 = "{{ $c.terminal.brightBlack }}"
+vim.g.terminal_color_9 = "{{ $c.terminal.brightRed }}"
+vim.g.terminal_color_10 = "{{ $c.terminal.brightGreen }}"
+vim.g.terminal_color_11 = "{{ $c.terminal.brightYellow }}"
+vim.g.terminal_color_12 = "{{ $c.terminal.brightBlue }}"
+vim.g.terminal_color_13 = "{{ $c.terminal.brightMagenta }}"
+vim.g.terminal_color_14 = "{{ $c.terminal.brightCyan }}"
+vim.g.terminal_color_15 = "{{ $c.terminal.brightWhite }}"
