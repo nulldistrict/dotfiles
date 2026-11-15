@@ -231,3 +231,16 @@ tooltip {
     padding: 5px;
 }
 
+
+
+/* Rubberband (drag selection box). Must beat the .view rule above, otherwise
+   its opaque background hides the icons inside the box. */
+
+rubberband,
+.rubberband,
+.view.rubberband,
+iconview.view.rubberband,
+treeview.view rubberband {
+    background-color: alpha(@accent, 0.2);
+    border: 1px solid @accent;
+}
