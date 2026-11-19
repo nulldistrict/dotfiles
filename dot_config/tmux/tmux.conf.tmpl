@@ -1,0 +1,96 @@
+{{- $c := .palette.dark -}}
+# Basic Settings
+set -g default-terminal "tmux-256color"
+set -ga terminal-overrides ",*:RGB"
+set -g mouse on
+set -g set-clipboard on
+
+# Colors (Streetlight, from .chezmoidata/palette.yaml)
+
+set -g status-position bottom
+set -g status-style "bg={{ $c.surface }},fg={{ $c.textMuted }}"
+set -g status-left-length 30
+set -g status-left "#[fg={{ $c.primary }},bold] #S #[default]"
+set -g status-right "#[fg={{ $c.textMuted }}] %H:%M "
+set -g window-status-format " #I:#W "
+set -g window-status-style "fg={{ $c.textDim }}"
+set -g window-status-current-format " #I:#W "
+set -g window-status-current-style "fg={{ $c.primary }},bold"
+set -g window-status-activity-style "fg={{ $c.hues.orange }}"
+set -g window-status-bell-style "fg={{ $c.hues.red }},bold"
+
+set -g pane-border-style "fg={{ $c.borderHover }}"
+set -g pane-active-border-style "fg={{ $c.primary }}"
+
+set -g message-style "bg={{ $c.surface }},fg={{ $c.primary }}"
+set -g message-command-style "bg={{ $c.surface }},fg={{ $c.text }}"
+set -g mode-style "bg={{ $c.border }},fg={{ $c.text }}"
+
+# Keybinds 
+
+unbind C-b
+set -g prefix C-a
+bind-key C-a send-prefix
+
+
+# Split windows
+
+unbind %
+unbind '"'
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+bind v split-window -h -c "#{pane_current_path}"
+bind s split-window -v -c "#{pane_current_path}"
+
+# Vim pane navigation
+
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
+
+# Reload config
+unbind r
+bind r source-file $HOME/.config/tmux/tmux.conf
+
+# Swiftch panes without prefix
+
+bind -n M-h select-pane -L
+bind -n M-j select-pane -D
+bind -n M-k select-pane -U
+bind -n M-l select-pane -R
+
+# Shift-arrows to swifch windows
+
+bind -n S-Left previous-window
+bind -n S-Right next-window
+
+# Alt-number to select window
+
+bind -n M-1 select-window -t 1
+bind -n M-2 select-window -t 2
+bind -n M-3 select-window -t 3
+bind -n M-4 select-window -t 4
+bind -n M-5 select-window -t 5
+bind -n M-6 select-window -t 6
+bind -n M-7 select-window -t 7
+bind -n M-8 select-window -t 8
+bind -n M-9 select-window -t 9
+
+# Index numbering
+
+set -g base-index 1
+set -g pane-base-index 1
+set-window-option -g pane-base-index 1
+set-option -g renumber-windows on
+
+
+# Vim stype copying
+
+set-window-option -g mode-keys vi
+bind-key -T copy-mode-vi v send-keys -X begin-selection
+bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
+bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+bind-key -T copy-mode-vi MouseDragEnd1Pane
+
+

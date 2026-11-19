@@ -1,0 +1,27 @@
+{{- $c := .palette.dark -}}
+# Streetlight (dark). Colors come from .chezmoidata/palette.yaml.
+add_newline = false
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$character
+"""
+
+[directory]
+truncation_length = 3
+truncate_to_repo = false
+style = "bold {{ $c.primary }}"
+
+[git_branch]
+format = " on [$symbol$branch]($style)"
+style = "{{ $c.secondary }}"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style)"
+style = "{{ $c.hues.orange }}"
+
+[character]
+success_symbol = "[❯](bold {{ $c.primary }})"
+error_symbol = "[❯](bold {{ $c.hues.red }})"
