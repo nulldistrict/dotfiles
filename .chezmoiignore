@@ -1,7 +1,5 @@
 README.org
 LICENSE
-extras/
-extras/**
 tests/
 tests/**
 packages/
