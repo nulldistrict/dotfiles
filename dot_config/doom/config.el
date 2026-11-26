@@ -270,16 +270,3 @@
 ;; EPUB reader.
 (use-package! nov
   :mode ("\\.epub\\'" . nov-mode))
-
-;; ------------------------------------------------------------
-;; Chat (XMPP)
-;; ------------------------------------------------------------
-
-;; Account details kept out of the public repo. chezmoi writes this file only on
-;; machines whose local chezmoi.toml has [data.private.xmpp]; otherwise it is absent.
-(load (expand-file-name "private-accounts" doom-user-dir) t t)
-
-(map! :leader
-      (:prefix ("o c" . "chat")
-       :desc "Connect all XMPP accounts" "x" #'jabber-connect-all
-       :desc "XMPP roster"               "r" #'jabber-roster))
