@@ -67,6 +67,10 @@
            "DONE(d!)"
            "CANCELLED(c@)"))))
 
+;; Habit tracking in the agenda; Doom empties org-modules, so add it back.
+(after! org
+  (add-to-list 'org-modules 'org-habit))
+
 
 ;; ------------------------------------------------------------
 ;; Org Capture
@@ -123,6 +127,85 @@
 
   (org-roam-db-autosync-mode 1))
 
+;; Technical note templates, appended after d/r.
+(after! org-roam
+  (dolist (template
+           '(("m" "HTB machine" plain
+              "* Recon\n%?\n\n* Foothold\n\n* Privilege escalation\n\n* Lessons learned\n"
+              :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                                 "#+title: ${title}\n#+date: %U\n#+filetags: :htb:\n\n")
+              :unnarrowed t)
+             ("a" "Tool" plain
+              "* What it does\n%?\n\n* Install\n\n* Common commands\n\n* References\n"
+              :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                                 "#+title: ${title}\n#+date: %U\n#+filetags: :tool:\n\n")
+              :unnarrowed t)))
+    (add-to-list 'org-roam-capture-templates template t)))
+
+
+;; ------------------------------------------------------------
+;; Second Brain (PARA + CODE)
+;; ------------------------------------------------------------
+;; Projects:  ~/notes/org/agenda/projects.org (top-level heading per project)
+;; Areas:     ~/notes/org/agenda/areas.org
+;; Resources: ~/notes/org/roam/
+;; Archive:   ~/notes/org/agenda/archive/
+;; org-agenda-files lists agenda/ as a directory; Org does not descend into
+;; subdirectories, so agenda/archive/ stays out of the agenda.
+;;
+;; Weekly review (SPC o A w):
+;;   1. Empty the inbox: refile or delete every item.
+;;   2. Review projects: archive done ones, every active project has a NEXT.
+;;   3. Scan areas.
+;;   4. Link orphan roam notes to a hub.
+;;   5. Pick one note to turn into output.
+
+(after! org
+  ;; Archived subtrees go to agenda/archive/<file>_archive.
+  (setq org-archive-location "~/notes/org/agenda/archive/%s_archive::")
+
+  (add-to-list 'org-capture-templates
+               '("p" "Project" entry
+                 (file "~/notes/org/agenda/projects.org")
+                 "* %^{Project}\nDEADLINE: %^{Deadline}t\nOutcome: %^{Outcome}\n** NEXT %^{First next action}\n%?")
+               t))
+
+(after! org-agenda
+  ;; A project is a top-level heading in projects.org; without a NEXT it is stuck.
+  (setq org-stuck-projects
+        '("+LEVEL=1+CATEGORY=\"projects\"/-DONE-CANCELLED" ("NEXT") nil ""))
+
+  (add-to-list 'org-agenda-custom-commands
+               '("w" "Weekly review"
+                 ((agenda "" ((org-agenda-span 'week)))
+                  (tags "LEVEL=1"
+                        ((org-agenda-files '("~/notes/org/agenda/inbox.org"))
+                         (org-agenda-overriding-header "Inbox: to refile")))
+                  (todo "NEXT"
+                        ((org-agenda-overriding-header "Next actions")))
+                  (stuck ""
+                         ((org-agenda-overriding-header "Stuck projects")))))
+               t))
+
+(after! org-roam
+  (dolist (template
+           '(("q" "Question" plain
+              "* Why it matters\n%?\n\n* Current thinking\n\n* Related\n"
+              :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                                 "#+title: ${title}\n#+date: %U\n#+filetags: :question:\n\n")
+              :unnarrowed t)
+             ("h" "Hub" plain
+              "* Overview\n%?\n\n* Notes\n\n* Open questions\n"
+              :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                                 "#+title: ${title}\n#+date: %U\n#+filetags: :hub:\n\n")
+              :unnarrowed t)
+             ("p" "Person" plain
+              "* Who\n%?\n\n* Key ideas\n\n* Works\n"
+              :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                                 "#+title: ${title}\n#+date: %U\n#+filetags: :person:\n\n")
+              :unnarrowed t)))
+    (add-to-list 'org-roam-capture-templates template t)))
+
 
 ;; ------------------------------------------------------------
 ;; Eglot / LSP
@@ -178,3 +261,12 @@
     :init
     (setq ement-save-sessions t))
 
+
+;; Graph view of the roam notes in the browser (M-x org-roam-ui-mode).
+(use-package! org-roam-ui
+  :after org-roam
+  :commands org-roam-ui-mode)
+
+;; EPUB reader.
+(use-package! nov
+  :mode ("\\.epub\\'" . nov-mode))
