@@ -232,7 +232,12 @@
   :commands (easy-hugo easy-hugo-menu)
   :init
   (setq easy-hugo-no-help t
-        easy-hugo-previewtime "300")
+        easy-hugo-previewtime "300"
+        ;; The Hugo site lives one level down in the blog project.
+        easy-hugo-basedir "~/Projects/nulldistrict-blog/nulldistrict.github.io/"
+        easy-hugo-url "https://nulldistrict.github.io/"
+        ;; Posts are page bundles under content/posts (easy-hugo defaults to content/post).
+        easy-hugo-postdir "content/posts")
   :config
   (easy-hugo-enable-menu))
 
