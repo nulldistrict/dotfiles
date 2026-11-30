@@ -241,10 +241,39 @@
   :config
   (easy-hugo-enable-menu))
 
+;; Every post is a page bundle: content/posts/<slug>/index.md.
+;; easy-hugo's own list only shows files directly in the post directory,
+;; so these two commands handle the bundles.
+(defun +hugo/new-post (slug)
+  "Create the page-bundle post content/posts/SLUG/index.md with `hugo new'."
+  (interactive "sPost slug: ")
+  (require 'easy-hugo)
+  (easy-hugo-newpost (concat slug "/index.md")))
+
+(defun +hugo/find-post ()
+  "Open a page-bundle post, most recently changed first."
+  (interactive)
+  (require 'easy-hugo)
+  (let* ((dir (expand-file-name easy-hugo-postdir easy-hugo-basedir))
+         (posts (seq-filter
+                 (lambda (name)
+                   (file-exists-p (expand-file-name "index.md" (expand-file-name name dir))))
+                 (directory-files dir nil "\\`[^._]")))
+         (mtime (lambda (name)
+                  (file-attribute-modification-time
+                   (file-attributes (expand-file-name "index.md" (expand-file-name name dir))))))
+         (sorted (sort posts (lambda (a b) (time-less-p (funcall mtime b) (funcall mtime a))))))
+    (unless sorted (user-error "No posts in %s" dir))
+    (find-file (expand-file-name
+                "index.md"
+                (expand-file-name (completing-read "Post: " sorted nil t) dir)))))
+
 (map! :leader
       (:prefix ("o h" . "hugo")
        :desc "Easy Hugo" "h" #'easy-hugo
-       :desc "Hugo menu" "m" #'easy-hugo-menu))
+       :desc "Hugo menu" "m" #'easy-hugo-menu
+       :desc "New post (bundle)" "n" #'+hugo/new-post
+       :desc "Find post" "f" #'+hugo/find-post))
 
 
 ;; ------------------------------------------------------------
