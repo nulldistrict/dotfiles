@@ -1,0 +1,53 @@
+# Streetlight for cmus. cmus only takes color numbers (-1..255), not hex:
+#   0-15  terminal ANSI colors, which Ghostty draws from the Streetlight palette
+#   236   #303030, closest xterm color to border  #2d303a
+#   215   #ffaf5f, closest xterm color to primary #f0a04e
+#   152   #afd7d7, closest xterm color to secondary #9cc9d4
+# -1 (default) leaves the terminal's own background/foreground.
+
+set color_win_bg=default
+set color_win_fg=default
+set color_win_attr=default
+set color_win_dir=152
+set color_win_cur=215
+set color_win_cur_attr=bold
+
+set color_win_sel_bg=236
+set color_win_sel_fg=15
+set color_win_sel_attr=bold
+set color_win_cur_sel_bg=236
+set color_win_cur_sel_fg=215
+set color_win_cur_sel_attr=bold
+set color_cur_sel_attr=bold
+
+set color_win_inactive_sel_bg=0
+set color_win_inactive_sel_fg=7
+set color_win_inactive_sel_attr=default
+set color_win_inactive_cur_sel_bg=0
+set color_win_inactive_cur_sel_fg=215
+set color_win_inactive_cur_sel_attr=default
+
+set color_win_title_bg=0
+set color_win_title_fg=15
+set color_win_title_attr=bold
+set color_separator=236
+
+set color_titleline_bg=0
+set color_titleline_fg=15
+set color_titleline_attr=default
+set color_statusline_bg=0
+set color_statusline_fg=7
+set color_statusline_attr=default
+set color_statusline_progress_bg=236
+set color_statusline_progress_fg=215
+set color_statusline_progress_attr=default
+
+set color_trackwin_album_bg=default
+set color_trackwin_album_fg=152
+set color_trackwin_album_attr=bold
+
+set color_cmdline_bg=default
+set color_cmdline_fg=default
+set color_cmdline_attr=default
+set color_error=9
+set color_info=11

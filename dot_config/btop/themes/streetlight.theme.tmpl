@@ -1,0 +1,57 @@
+{{- $c := .palette.dark -}}
+{{- $h := $c.hues -}}
+# Streetlight for btop. Colors come from .chezmoidata/palette.yaml.
+# Select it in btop (Options > color_theme) or with color_theme = "streetlight" in btop.conf.
+
+theme[main_bg]="{{ $c.bg }}"
+theme[main_fg]="{{ $c.text }}"
+theme[title]="{{ $c.text }}"
+theme[hi_fg]="{{ $c.primary }}"
+theme[selected_bg]="{{ $c.border }}"
+theme[selected_fg]="{{ $c.primaryLight }}"
+theme[inactive_fg]="{{ $c.textDim }}"
+theme[graph_text]="{{ $c.textMuted }}"
+theme[meter_bg]="{{ $c.border }}"
+theme[proc_misc]="{{ $c.secondary }}"
+theme[div_line]="{{ $c.border }}"
+
+theme[cpu_box]="{{ $h.blue }}"
+theme[mem_box]="{{ $h.green }}"
+theme[net_box]="{{ $h.magenta }}"
+theme[proc_box]="{{ $c.primary }}"
+
+theme[temp_start]="{{ $h.green }}"
+theme[temp_mid]="{{ $h.yellow }}"
+theme[temp_end]="{{ $h.red }}"
+
+theme[cpu_start]="{{ $h.cyan }}"
+theme[cpu_mid]="{{ $h.blue }}"
+theme[cpu_end]="{{ $h.magenta }}"
+
+theme[free_start]="{{ $c.textDim }}"
+theme[free_mid]="{{ $h.cyan }}"
+theme[free_end]="{{ $h.green }}"
+
+theme[cached_start]="{{ $c.textDim }}"
+theme[cached_mid]="{{ $h.blue }}"
+theme[cached_end]="{{ $c.secondary }}"
+
+theme[available_start]="{{ $c.textDim }}"
+theme[available_mid]="{{ $h.yellow }}"
+theme[available_end]="{{ $c.primaryLight }}"
+
+theme[used_start]="{{ $h.yellow }}"
+theme[used_mid]="{{ $h.orange }}"
+theme[used_end]="{{ $h.red }}"
+
+theme[download_start]="{{ $c.textDim }}"
+theme[download_mid]="{{ $h.green }}"
+theme[download_end]="{{ $c.secondary }}"
+
+theme[upload_start]="{{ $c.textDim }}"
+theme[upload_mid]="{{ $h.magenta }}"
+theme[upload_end]="{{ $c.primary }}"
+
+theme[process_start]="{{ $h.green }}"
+theme[process_mid]="{{ $h.yellow }}"
+theme[process_end]="{{ $h.red }}"
