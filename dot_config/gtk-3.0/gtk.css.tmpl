@@ -113,6 +113,18 @@ button:checked {
     border-color: @accent;
 }
 
+/* Adwaita paints buttons with a gradient image, which hides background-color. In apps
+   that use the light variant (Electron dialogs) this left white buttons with light,
+   unreadable labels. Drop the gradient in every state so the palette color shows. */
+button,
+button:hover,
+button:active,
+button:checked,
+button:disabled,
+button:backdrop {
+    background-image: none;
+}
+
 
 /* Selection */
 
