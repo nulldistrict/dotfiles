@@ -62,7 +62,7 @@ class Profiles(unittest.TestCase):
                 data = json.loads(re.sub(r'^\s*//.*$', '', text, flags=re.M))
                 self.assertEqual('battery' in data['modules-right'], host != 'molly')
                 self.assertIn('drawer', data['group/network'])
-                self.assertEqual(data['sway/workspaces']['format-icons']['1'], '一')
+                self.assertEqual(data['sway/workspaces']['format-icons']['1'], 'I')
 
 if __name__ == '__main__':
     unittest.main()
